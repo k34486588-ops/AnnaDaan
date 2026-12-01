@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AnnaDaan — Surplus food to the people who need it</title>
+<meta name="description" content="Post surplus food, match it with a nearby NGO, and track the pickup to a confirmed meal." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-action="tab" data-tab="overview">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 21c0-5 3-8.5 8-9-1 6.5-4.5 9-8 9Z" fill="currentColor"/><path d="M12 21C8 19 5 15 4 8c4.6.6 8 3.6 8 9" fill="currentColor" opacity=".55"/><path d="M12 21v-4" stroke="#0d2b20" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <span>
+          <strong>AnnaDaan</strong>
+          <small>Surplus → served</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Main"></nav>
+
+      <div class="side-foot">
+        <div class="coverage">
+          <div class="coverage-head">
+            <span>Live food board</span>
+            <b>Koramangala</b>
+          </div>
+          <div class="bar"><i id="coverageBar" style="width:0%"></i></div>
+          <p id="coverageNote">No surplus posted yet</p>
+        </div>
+        <button class="ghost-btn" data-action="reset">Clear all data</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" data-action="menu" aria-label="Menu">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="loc">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="currentColor" stroke-width="1.7" fill="none"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>
+          <div><small>Delivering in</small><b>Koramangala · 4 km radius</b></div>
+        </div>
+        <div class="top-right">
+          <div class="role-switch" id="roleSwitch" role="tablist" aria-label="Acting as"></div>
+          <div class="whoami" id="whoami"></div>
+          <button class="icon-btn signout-btn" data-action="signout" aria-label="Sign out" title="Sign out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/><path d="M10 8l-4 4 4 4M6 12h9"/></svg>
+          </button>
+          <div class="avatar" id="avatar" aria-hidden="true">R</div>
+        </div>
+      </header>
+
+      <div class="view" id="view"></div>
+    </main>
+  </div>
+
+  <div class="auth" id="auth" hidden></div>
+  <div class="tabbar" id="tabbar"></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="modal-root" id="modalRoot"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
